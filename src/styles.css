@@ -668,10 +668,9 @@ body { color: var(--ink); }
 .wish-wall { margin-top: 2.2rem; }
 .wish-count { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--taupe); margin-bottom: 1rem; }
 .wish-empty { font-style: italic; font-size: 1.1rem; color: var(--taupe); padding: 1rem 0; }
-.wish-list { list-style: none; margin: 0; padding: .4rem .3rem 0; columns: 2; column-gap: .9rem; }
-@media (max-width: 340px) { .wish-list { columns: 1; } }
+.wish-list { list-style: none; margin: 0; padding: .4rem .3rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .9rem; align-items: start; }
 .wish-card {
-  position: relative; display: inline-block; width: 100%; break-inside: avoid; margin: .9rem 0 .35rem; padding: 1.5rem .9rem .8rem;
+  position: relative; display: block; min-width: 0; margin: .9rem 0 .35rem; padding: 1.5rem .9rem .8rem;
   background: linear-gradient(180deg, #fffefb, #fbf4e7);
   border: 1px solid #ead9b4; border-radius: 4px;
   box-shadow: 0 12px 20px -14px rgba(110, 80, 40, .45), 0 1px 0 #fff inset;

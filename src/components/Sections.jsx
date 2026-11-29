@@ -791,6 +791,7 @@ export function Footer({ w }) {
         <p className="footer-names"><span className="gold-text">{w.groom}</span><span className="footer-amp">&amp;</span><span className="gold-text">{w.bride}</span></p>
         <Divider />
         <p className="hint">We look forward to celebrating with you</p>
+        <p className="footer-credit"><span className="footer-credit-rule" aria-hidden="true">✦</span>Lovingly crafted by a <a href="https://www.instagram.com/mubasheeiir" target="_blank" rel="noopener noreferrer">Palapadiyan</a></p>
       </Reveal>
     </footer>
   )

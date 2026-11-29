@@ -651,7 +651,9 @@ body { color: var(--ink); }
 .field textarea { min-height: 7rem; line-height: 1.5; }
 .field input::placeholder, .field textarea::placeholder { color: #b8a78c; font-style: italic; font-weight: 400; }
 .field input:focus, .field textarea:focus { outline: none; border-color: #c9a75e; box-shadow: 0 0 0 3px rgba(201, 167, 94, .2), inset 0 1px 3px rgba(120, 85, 40, .08); }
-.count { position: absolute; right: .7rem; bottom: .5rem; font-size: .72rem; color: #b19c78; letter-spacing: .04em; }
+.count { position: absolute; right: .7rem; bottom: .5rem; font-size: .72rem; color: #b19c78; letter-spacing: .04em; transition: color .2s; }
+.count.near { color: #a8813d; }
+.count.full { color: #9a4f3a; font-weight: 600; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .wish-form .btn { align-self: center; margin-top: .3rem; min-width: 12rem; }
 .btn:disabled { opacity: .7; cursor: default; transform: none; }
@@ -688,8 +690,10 @@ body { color: var(--ink); }
   font-size: .9rem; color: #fff; background: radial-gradient(circle at 35% 30%, #f4dc8a, #c9a03e);
   box-shadow: 0 3px 6px rgba(150, 110, 40, .4);
 }
-.wish-text { font-size: 1.02rem; line-height: 1.5; color: var(--ink); font-weight: 500; text-align: left; overflow-wrap: anywhere; }
-.wish-name { font-family: 'Pinyon Script', cursive; font-size: 1.35rem; color: #9b7a45; text-align: right; margin-top: .45rem; line-height: 1.2; overflow-wrap: anywhere; }
+.wish-text { font-size: 1.02rem; line-height: 1.5; color: var(--ink); font-weight: 500; text-align: left; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+.wish-name { font-family: 'Pinyon Script', cursive; font-size: 1.35rem; color: #9b7a45; text-align: right; margin-top: .45rem; line-height: 1.2; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .wish-time { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #b3a07f; text-align: right; }
 .wish-card.fresh { animation: cardIn .8s var(--ease) both, freshGlow 2.4s ease-out .3s; }
 @keyframes freshGlow { 30% { box-shadow: 0 0 0 1px #e2c27e, 0 0 26px rgba(240, 200, 110, .75); } }

@@ -6,8 +6,8 @@
  */
 
 const SHEET_NAME = 'Wishes'
-const MAX_NAME = 40
-const MAX_WISH = 300
+const MAX_NAME = 30
+const MAX_WISH = 150
 const MAX_SHOWN = 300
 
 // Wishes containing any of these words are refused. Add more words here if you need to.

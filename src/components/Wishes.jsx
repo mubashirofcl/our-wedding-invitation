@@ -7,8 +7,8 @@ import { Divider, Frame, Reveal, Sparkle } from './Ornaments'
   Until `wishesUrl` is set in config.js, wishes are kept only in this browser so the section can be previewed.
 */
 
-const MAX_NAME = 40
-const MAX_WISH = 300
+const MAX_NAME = 30
+const MAX_WISH = 150
 const PAGE = 8
 const REFRESH_MS = 30000
 const PREVIEW_KEY = 'nikkah-wishes-preview'
@@ -139,7 +139,9 @@ export default function Wishes({ url, couple }) {
                 <span>Your wish</span>
                 <textarea value={wish} onChange={(e) => setWish(e.target.value)} maxLength={MAX_WISH} rows={4}
                   placeholder="May Allah bless your union with love, mercy and happiness…" />
-                <small className="count">{wish.length}/{MAX_WISH}</small>
+                <small className={`count ${wish.length >= MAX_WISH ? 'full' : wish.length >= MAX_WISH - 20 ? 'near' : ''}`} aria-live="polite">
+                  {wish.length >= MAX_WISH ? 'Limit reached · ' : ''}{wish.length}/{MAX_WISH}
+                </small>
               </label>
               <label className="trap" aria-hidden="true">
                 Website <input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />

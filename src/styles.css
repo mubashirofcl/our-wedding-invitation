@@ -913,6 +913,50 @@ body { color: var(--ink); }
 .ayah-en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.12rem; line-height: 1.55; color: var(--ink); max-width: 320px; margin: 0 auto; text-wrap: balance; }
 .ayah-ref { margin-top: .6rem; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe); }
 
+
+/* =========================================================
+   SMALL SCREENS — fluid sizes so nothing crowds or spills on narrow phones
+   ========================================================= */
+/* timeline: columns may shrink below their content; illustrations scale with the screen */
+.t-item { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); }
+.t-svg { width: min(88px, 23vw); height: auto; }
+.t-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* revealed date: weekday / day / month always fit inside the gold card */
+.foil-content { padding: 0 clamp(.5rem, 3vw, 1rem); }
+.sd-row { gap: clamp(.35rem, 2.2vw, .7rem); }
+.sd-side { font-size: clamp(.6rem, 2.9vw, .78rem); letter-spacing: clamp(.08em, 1vw, .2em); }
+.sd-day { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+.sd-year { font-size: clamp(.8rem, 3.6vw, .95rem); letter-spacing: clamp(.3em, 2vw, .5em); }
+
+/* invitation card names shrink to fit the arch */
+.invite .name { font-size: clamp(1.7rem, 9vw, 2.55rem); overflow-wrap: anywhere; }
+
+/* countdown title and tiles */
+.countdown-sec .title { font-size: clamp(1.65rem, 8.2vw, 2.4rem); }
+.countdown { gap: clamp(.3rem, 1.8vw, .55rem); }
+.cd-num { font-size: clamp(1.5rem, 7.5vw, 1.9rem); }
+.cd-label, .cd:last-child .cd-label { font-size: clamp(.55rem, 2.6vw, .68rem); letter-spacing: clamp(.04em, .8vw, .14em); }
+
+/* section headings never touch the edges */
+.title { font-size: clamp(1.95rem, 9.4vw, 2.9rem); max-width: 100%; }
+.title-ar { font-size: clamp(1.25rem, 6vw, 1.55rem); }
+
+/* hero: a touch smaller names and a little air under "of" */
+.ft-names { font-size: min(11cqw, 3.6rem); margin-top: 3.5cqw; }
+
+@media (max-width: 360px) {
+  .section { padding-left: .75rem; padding-right: .75rem; }
+  .invite-wrap { padding-left: .6rem; padding-right: .6rem; }
+  .invite-inner { padding: 4.6rem 2.3rem 3rem; }
+  .frame { padding: 2.4rem 1rem 2.1rem; }
+  .ayah-ar { font-size: 1.4rem; line-height: 1.95; }
+  .msg, .blessing { font-size: 1.05rem; }
+  .wish-form-frame { padding: 2rem 1rem 1.8rem; }
+  .btn { padding: .75rem 1.4rem; }
+  .map iframe { height: 200px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
   html { scroll-behavior: auto; }

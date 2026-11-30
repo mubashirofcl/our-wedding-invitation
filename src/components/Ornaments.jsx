@@ -257,15 +257,28 @@ export function archPath({ x0, x1, spring, apex, bottom, lobes = 5, depth = 0.2,
 /* ------------------------------------------------------------------
    Small ornaments
 ------------------------------------------------------------------- */
+// 8-point star (khatam) used as the centre of dividers and ornaments
+export function Khatam({ cx = 0, cy = 0, r = 6, className = 'fill' }) {
+  const sq = (rot) => {
+    const pts = [0, 1, 2, 3].map((i) => {
+      const a = ((i * 90 + rot) * Math.PI) / 180
+      return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`
+    })
+    return <polygon points={pts.join(' ')} />
+  }
+  return <g className={className}>{sq(0)}{sq(45)}</g>
+}
+
 export function Divider({ label }) {
   return (
     <div className="divider" aria-hidden={!label}>
-      <svg viewBox="0 0 200 16" width="150" height="12">
-        <path d="M0 8 H82" stroke="currentColor" strokeWidth=".7" />
-        <path d="M118 8 H200" stroke="currentColor" strokeWidth=".7" />
-        <path d="M100 1 C104 5 106 6 112 8 C106 10 104 11 100 15 C96 11 94 10 88 8 C94 6 96 5 100 1Z" fill="currentColor" />
-        <circle cx="84" cy="8" r="1.6" fill="currentColor" />
-        <circle cx="116" cy="8" r="1.6" fill="currentColor" />
+      <svg viewBox="0 0 200 20" width="160" height="16">
+        <path d="M0 10 H76 M124 10 H200" stroke="currentColor" strokeWidth=".7" />
+        <path d="M60 10 L66 7 L72 10 L66 13 Z M128 10 L134 7 L140 10 L134 13 Z" fill="currentColor" opacity=".75" />
+        <g fill="currentColor"><Khatam cx={100} cy={10} r={8.5} /></g>
+        <circle cx="100" cy="10" r="3" fill="var(--paper, #f8f4f1)" />
+        <circle cx="100" cy="10" r="1.3" fill="currentColor" />
+        <circle cx="82" cy="10" r="1.4" fill="currentColor" /><circle cx="118" cy="10" r="1.4" fill="currentColor" />
       </svg>
       {label && <span>{label}</span>}
     </div>
@@ -302,12 +315,13 @@ export function Lantern({ className = '', style, chain = 60 }) {
 
 /* Stationery card: ivory stock, gold double rule, flourish in each corner */
 function CornerCurl({ className }) {
+  // Islamic corner: double rule meeting at a small 8-point star rosette
   return (
     <svg className={`frame-corner ${className}`} viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M2 38 V14 C2 7 7 2 14 2 H38" fill="none" stroke="url(#gold)" strokeWidth="1.2" />
-      <path d="M8 38 V18 C8 12 12 8 18 8 H38" fill="none" stroke="url(#gold)" strokeWidth=".6" opacity=".7" />
-      <path d="M14 14 C18 10 24 12 22 17 C20 21 15 19 17 16" fill="none" stroke="url(#gold)" strokeWidth="1" />
-      <circle cx="14" cy="14" r="1.8" fill="url(#gold)" />
+      <path d="M2 38 V2 H38" fill="none" stroke="url(#gold)" strokeWidth="1.1" />
+      <path d="M7 38 V7 H38" fill="none" stroke="url(#gold)" strokeWidth=".5" opacity=".7" />
+      <g fill="none" stroke="url(#gold)" strokeWidth=".8"><Khatam cx={14} cy={14} r={6.5} className="" /></g>
+      <circle cx="14" cy="14" r="1.6" fill="url(#gold)" />
     </svg>
   )
 }

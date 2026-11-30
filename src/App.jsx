@@ -3,7 +3,7 @@ import { wedding as w } from './config'
 import Envelope from './components/Envelope'
 import Wishes from './components/Wishes'
 import { SvgDefs } from './components/Ornaments'
-import { Hero, DateReveal, InviteCard, Timeline, Countdown, Location, Poster, Footer } from './components/Sections'
+import { Hero, DateReveal, InviteCard, Ayah, Timeline, Countdown, Location, Poster, Footer } from './components/Sections'
 
 const MUSIC_VOLUME = 0.55
 
@@ -107,6 +107,7 @@ export default function App() {
         <Hero w={w} opened={revealed} />
         <DateReveal date={date} w={w} />
         <InviteCard w={w} />
+        <Ayah />
         <Timeline items={w.timeline} />
         <Countdown date={date} />
         <Location venue={w.venue} />

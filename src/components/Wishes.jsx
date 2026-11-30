@@ -114,6 +114,7 @@ export default function Wishes({ url, couple }) {
   return (
     <section className="section wishes" id="wishes">
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">التهاني والدعوات</p>
         <h2 className="title">Wishes &amp; Duas</h2>
         <Divider />
         <p className="hint">Leave a few words of love for {couple}</p>

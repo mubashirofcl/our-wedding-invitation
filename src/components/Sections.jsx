@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { archPath, FloralCorner, Divider, Lantern, Icon, Reveal, useAsset, useInView, Sparkle, Frame } from './Ornaments'
+import { archPath, FloralCorner, Divider, Lantern, Icon, Reveal, useAsset, useInView, Sparkle, Frame, Khatam } from './Ornaments'
 
 /* ------------------------------------------------------------------
    Hero: cusped arch looking onto a mosque at golden hour
@@ -127,6 +127,7 @@ function FilmHero({ w, opened }) {
       </div>
 
       <div className="film-text" ref={text}>
+        <p className="ft-ar" lang="ar" dir="rtl">عقد القران</p>
         <p className="ft-welcome">Welcome to the</p>
         <p className="ft-ceremony">Nikkah Ceremony</p>
         <p className="ft-of">of</p>
@@ -378,6 +379,7 @@ export function DateReveal({ date, w }) {
     <section className="section date" id="date">
       <Reveal>
         <Frame>
+          <p className="title-ar" lang="ar" dir="rtl">موعد عقد القران</p>
           <h2 className="title">The Date</h2>
           <Divider />
           <p className="hint">{shown ? 'We would be honoured by your presence' : 'A little secret, just for you'}</p>
@@ -471,6 +473,33 @@ export function InviteCard({ w }) {
 }
 
 /* ------------------------------------------------------------------
+   Quran verse on marriage (Ar-Rum 30:21) under an Islamic arch
+------------------------------------------------------------------- */
+export function Ayah() {
+  return (
+    <section className="section ayah">
+      <Reveal>
+        <svg className="ayah-arch" viewBox="0 0 240 70" aria-hidden="true">
+          <path d="M8 68 V44 C8 28 60 26 92 16 C106 11 114 6 120 2 C126 6 134 11 148 16 C180 26 232 28 232 44 V68" />
+          <path d="M20 68 V47 C20 34 66 32 96 23 C108 19 115 15 120 11 C125 15 132 19 144 23 C174 32 220 34 220 47 V68" className="thin" />
+          <g className="star"><Khatam cx={120} cy={34} r={9} /></g>
+          <circle cx="120" cy="34" r="2.2" className="dot" />
+        </svg>
+        <p className="ayah-ar" lang="ar" dir="rtl">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+        </p>
+        <Divider />
+        <p className="ayah-en">
+          “And of His signs is that He created for you, from among yourselves, spouses that you may find tranquillity in them;
+          and He placed between you affection and mercy.”
+        </p>
+        <p className="ayah-ref">Surah Ar-Rum · 30:21</p>
+      </Reveal>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------
    Timeline: centre line draws itself as you scroll
 ------------------------------------------------------------------- */
 export function Timeline({ items }) {
@@ -493,6 +522,7 @@ export function Timeline({ items }) {
   return (
     <section className="section">
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">برنامج الحفل</p>
         <h2 className="title">Wedding Timeline</h2>
         <Divider />
       </Reveal>
@@ -530,21 +560,23 @@ export function Countdown({ date }) {
   }, [])
   const s = Math.max(0, Math.floor((date - now) / 1000))
   const parts = [
-    [Math.floor(s / 86400), 'Days'],
-    [Math.floor((s % 86400) / 3600), 'Hours'],
-    [Math.floor((s % 3600) / 60), 'Minutes'],
-    [s % 60, 'Seconds'],
+    [Math.floor(s / 86400), 'Days', 'أيام'],
+    [Math.floor((s % 86400) / 3600), 'Hours', 'ساعات'],
+    [Math.floor((s % 3600) / 60), 'Minutes', 'دقائق'],
+    [s % 60, 'Seconds', 'ثوانٍ'],
   ]
   return (
     <section className="section countdown-sec">
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">العد التنازلي</p>
         <h2 className="title">The Celebration Begins</h2>
         <Divider />
         <div className="countdown">
-          {parts.map(([n, l]) => (
+          {parts.map(([n, l, ar]) => (
             <div key={l} className="cd">
               <span key={n} className="cd-num tick">{String(n).padStart(2, '0')}</span>
               <span className="cd-label">{l}</span>
+              <span className="cd-ar" lang="ar">{ar}</span>
             </div>
           ))}
         </div>
@@ -639,6 +671,7 @@ export function Location({ venue }) {
     <section className="section location">
       <FloralCorner className="loc-flower" />
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">مكان الحفل</p>
         <h2 className="title">Location</h2>
         <Divider />
         {venue.city && <p className="city">{venue.city}</p>}
@@ -736,6 +769,7 @@ export function DressCode({ d }) {
   return (
     <section className="section dress">
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">اللباس</p>
         <h2 className="title">Dress Code</h2>
         <Divider />
         <div className="guests-wrap">
@@ -772,6 +806,7 @@ export function Poster() {
   return (
     <section className="section">
       <Reveal>
+        <p className="title-ar" lang="ar" dir="rtl">بطاقة الدعوة</p>
         <h2 className="title">Invitation Card</h2>
         <Divider />
         <img src="/poster.jpg" alt="Invitation poster" className="poster" />

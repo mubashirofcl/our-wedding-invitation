@@ -6,7 +6,7 @@ export const wedding = {
   brideParents: '',
 
   // Date & time of the Nikkah (YYYY-MM-DDTHH:MM, local time)
-  date: '2026-12-21T18:00',
+  date: '2026-12-21T17:00',
 
   // Monogram shown at the top of the intro film
   monogram: ['S', 'U'],
@@ -26,7 +26,8 @@ export const wedding = {
 
   // icon: arch | bride | moon | dish | camera
   timeline: [
-    { time: '7:00 pm', title: 'Bride Entrance', icon: 'bride' },
+    { time: '5:00 pm', title: 'Nikkah Ceremony', icon: 'arch' },
+    { time: '6:00 pm', title: 'Bride Entrance', icon: 'bride' },
     { time: 'After the bride arrives', title: 'Let the Fun Begin', icon: 'camera' },
   ],
 
